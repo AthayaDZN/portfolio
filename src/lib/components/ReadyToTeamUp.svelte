@@ -1,0 +1,180 @@
+<script lang="ts">
+	const socialLinks = [
+		{
+			name: 'Twitter',
+			url: 'https://twitter.com',
+			icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`
+		},
+		{
+			name: 'Behance',
+			url: 'https://behance.net',
+			icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988h-6.466v-14.967h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg>`
+		},
+		{
+			name: 'Dribbble',
+			url: 'https://dribbble.com',
+			icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.628 0-12 5.373-12 12s5.372 12 12 12 12-5.373 12-12-5.372-12-12-12zm9.885 11.441c-2.575-.422-4.943-.445-7.103-.073-.244-.563-.497-1.125-.767-1.68 2.31-1 4.165-2.358 5.548-4.082 1.35 1.594 2.197 3.619 2.322 5.835zm-3.842-7.282c-1.205 1.554-2.868 2.783-4.986 3.68-1.016-1.861-2.178-3.676-3.488-5.438.779-.197 1.591-.314 2.431-.314 2.275 0 4.368.779 6.043 2.072zm-10.516-.993c1.331 1.742 2.511 3.538 3.537 5.381-2.43.715-5.331 1.082-8.684 1.105.692-2.835 2.601-5.193 5.147-6.486zm-5.44 8.834l.013-.256c3.849-.005 7.169-.448 9.95-1.322.233.475.456.952.67 1.432-3.38 1.057-6.165 3.222-8.337 6.48-1.432-1.719-2.296-3.927-2.296-6.334zm3.829 7.81c1.969-3.088 4.482-5.098 7.598-6.027.928 2.42 1.609 4.91 2.043 7.46-3.349 1.291-6.953.666-9.641-1.433zm11.586.43c-.438-2.353-1.08-4.653-1.92-6.897 1.876-.265 3.94-.196 6.199.196-.437 2.786-2.028 5.192-4.279 6.701z"/></svg>`
+		},
+		{
+			name: 'Instagram',
+			url: 'https://instagram.com',
+			icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`
+		},
+		{
+			name: 'LinkedIn',
+			url: 'https://linkedin.com',
+			icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>`
+		}
+	];
+</script>
+
+<section id="contact" class="ready-to-team">
+	<div class="background-media">
+		<video autoplay muted loop playsinline poster="https://picsum.photos/seed/background/1920/1080">
+			<source
+				src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-futuristic-devices-99786-large.mp4"
+				type="video/mp4"
+			/>
+		</video>
+		<div class="overlay"></div>
+	</div>
+
+	<div class="container">
+		<div class="content">
+			<h2 class="title">Ready to Team Up?</h2>
+			<p class="subtitle">For enquiries please email:</p>
+			<a href="mailto:athayadesigned@gmail.com" class="email">athayadesigned@gmail.com</a>
+
+			<div class="social-icons">
+				{#each socialLinks as link}
+					<a
+						href={link.url}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="social-icon"
+						aria-label={link.name}
+					>
+						{@html link.icon}
+					</a>
+				{/each}
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.ready-to-team {
+		position: relative;
+		padding: 160px 0;
+		overflow: hidden;
+	}
+
+	.background-media {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+	}
+
+	.background-media video {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.overlay {
+		position: absolute;
+		inset: 0;
+		background: rgba(0, 0, 0, 0.7);
+	}
+
+	.container {
+		position: relative;
+		z-index: 1;
+	}
+
+	.content {
+		text-align: center;
+		max-width: 700px;
+		margin: 0 auto;
+	}
+
+	.title {
+		font-family: var(--font-display);
+		font-size: clamp(2.5rem, 6vw, 4rem);
+		font-weight: 700;
+		color: white;
+		letter-spacing: -0.02em;
+		margin-bottom: 24px;
+	}
+
+	.subtitle {
+		font-family: var(--font-body);
+		font-size: 1.125rem;
+		color: rgba(255, 255, 255, 0.8);
+		margin-bottom: 12px;
+	}
+
+	.email {
+		font-family: var(--font-display);
+		font-size: clamp(1.25rem, 3vw, 1.75rem);
+		font-weight: 500;
+		color: white;
+		display: inline-block;
+		margin-bottom: 48px;
+		transition: color var(--transition-fast);
+	}
+
+	.email:hover {
+		color: rgba(255, 255, 255, 0.7);
+	}
+
+	.social-icons {
+		display: flex;
+		justify-content: center;
+		gap: 20px;
+	}
+
+	.social-icon {
+		width: 56px;
+		height: 56px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: rgba(255, 255, 255, 0.1);
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		border-radius: 12px;
+		color: white;
+		transition:
+			background var(--transition-fast),
+			border-color var(--transition-fast),
+			transform var(--transition-fast);
+	}
+
+	.social-icon:hover {
+		background: white;
+		color: var(--color-text);
+		border-color: white;
+		transform: translateY(-4px);
+	}
+
+	.social-icon :global(svg) {
+		width: 24px;
+		height: 24px;
+	}
+
+	@media (max-width: 768px) {
+		.ready-to-team {
+			padding: 100px 0;
+		}
+
+		.social-icon {
+			width: 48px;
+			height: 48px;
+		}
+
+		.social-icon :global(svg) {
+			width: 20px;
+			height: 20px;
+		}
+	}
+</style>
