@@ -1,35 +1,38 @@
 <script lang="ts">
 	const services = [
-		{ number: '01', title: 'Brand', subtitle: 'Identity' },
-		{ number: '02', title: 'Logo', subtitle: 'Design' },
-		{ number: '03', title: 'Type', subtitle: 'Design' },
-		{ number: '04', title: 'Illustration/', subtitle: 'Iconography' }
+		{ title: 'Brand', subtitle: 'Identity System' },
+		{ title: 'Typography', subtitle: 'Works' },
+		{ title: 'Illustrations', subtitle: '& Mascots' },
+		{ title: 'Logo', subtitle: 'Design' }
 	];
 
 	const socialLinks = [
-		{ label: 'Instagram', url: 'https://instagram.com' },
-		{ label: 'Behance', url: 'https://behance.net' },
-		{ label: 'Twitter', url: 'https://twitter.com' },
-		{ label: 'LinkedIn', url: 'https://linkedin.com' }
+		{ label: 'Instagram', url: 'https://www.instagram.com/athayadesigned/' },
+		{ label: 'Behance', url: 'https://www.behance.net/athayadzn' },
+		{ label: 'Twitter', url: 'https://x.com/Athaya_DZN' },
+		{ label: 'LinkedIn', url: 'https://www.linkedin.com/in/ahmad-athaya-359a71181/' },
+		{ label: 'Dribbble', url: 'https://dribbble.com/athayadzn' }
 	];
 </script>
 
-<section id="about" class="services">
+<section id="services" class="services">
 	<div class="container">
 		<div class="services-header">
-			<h2 class="brand-name">AthayaDesigned</h2>
-			<p class="brand-tagline">Brand identity aligned with a mission and crafted with precision.</p>
+			<h2 class="brand-name">
+				<span class="brand-bold">ATHAYA</span>
+				<span class="brand-thin">DESIGNS IDENTITIES THAT COMPETE.</span>
+			</h2>
+			<p class="brand-tagline">a Creative Partner for building a brand you can stand behind. Designing visuals that aligns intention and mission.</p>
 		</div>
 
 		<div class="services-label">
-			<span>Core</span>
+			<span>Primary</span>
 			<span>Services</span>
 		</div>
 
 		<div class="services-grid">
 			{#each services as service}
 				<div class="service-item">
-					<span class="service-number">{service.number}</span>
 					<h3 class="service-title">
 						{service.title}
 						<span class="service-subtitle">{service.subtitle}</span>
@@ -59,25 +62,58 @@
 	}
 
 	.services-header {
-		text-align: center;
+		text-align: left;
 		margin-bottom: 80px;
 	}
 
 	.brand-name {
 		font-family: var(--font-display);
-		font-size: clamp(2.5rem, 6vw, 4rem);
-		font-weight: 700;
+		font-size: clamp(2.5rem, 6vw, 5rem);
 		color: var(--color-text);
 		letter-spacing: -0.02em;
 		margin-bottom: 16px;
+		line-height: 1.1;
+	}
+
+	.brand-bold {
+		font-weight: 700;
+	}
+
+	.brand-thin {
+		font-weight: 300;
 	}
 
 	.brand-tagline {
 		font-family: var(--font-body);
 		font-size: clamp(1rem, 2vw, 1.25rem);
+		font-weight: 300;
 		color: var(--color-text-secondary);
-		max-width: 500px;
-		margin: 0 auto;
+		max-width: 600px;
+	}
+
+	.brand-name {
+		font-family: var(--font-display);
+		font-size: clamp(2.5rem, 6vw, 5rem);
+		color: var(--color-text);
+		letter-spacing: -0.02em;
+		margin-bottom: 16px;
+		line-height: 1.1;
+	}
+
+	.brand-bold {
+		font-weight: 700;
+	}
+
+	.brand-thin {
+		font-weight: 300;
+	}
+
+	.brand-tagline {
+		font-family: var(--font-body);
+		font-size: clamp(1rem, 2vw, 1.25rem);
+		font-weight: 300;
+		color: var(--color-text-secondary);
+		max-width: 600px;
 	}
 
 	.services-label {
@@ -111,16 +147,7 @@
 		border-color: var(--color-text);
 	}
 
-	.service-number {
-		font-family: var(--font-display);
-		font-size: 0.75rem;
-		font-weight: 600;
-		color: var(--color-text-secondary);
-		letter-spacing: 0.1em;
-		display: block;
-		margin-bottom: 20px;
-	}
-
+	
 	.service-title {
 		font-family: var(--font-display);
 		font-size: clamp(1.5rem, 3vw, 2rem);

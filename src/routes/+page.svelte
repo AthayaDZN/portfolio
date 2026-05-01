@@ -9,7 +9,7 @@
 </script>
 
 <svelte:head>
-	<title>AthayaDesigned | Sports Logo Design Portfolio</title>
+	<title>Athayadesigned - Work.</title>
 	<meta
 		name="description"
 		content="AthayaDesigned - Brand identity aligned with a mission and crafted with precision. Sports logo design, typography, and mascot logos."

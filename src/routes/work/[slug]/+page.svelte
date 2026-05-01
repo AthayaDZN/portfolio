@@ -12,23 +12,21 @@
 	<header class="hero">
 		<img src={data.work.images[0]} alt={data.work.title} class="hero-image" />
 		<div class="hero-overlay"></div>
-		<div class="hero-content">
-			<a href="/" class="back-link">
-				<svg
-					width="24"
-					height="24"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-				>
-					<path d="M19 12H5M12 19l-7-7 7-7" />
-				</svg>
-				Back to Portfolio
-			</a>
-			<span class="category">{data.work.category}</span>
-			<h1 class="title">{data.work.title}</h1>
-		</div>
+	<div class="hero-content">
+		<a href="/" class="back-link">
+			Back to Portfolio
+			<svg
+				width="24"
+				height="24"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+			>
+				<path d="M5 12h14M12 5l7 7-7 7" />
+			</svg>
+		</a>
+	</div>
 	</header>
 
 	<div class="container">
@@ -49,35 +47,80 @@
 			</div>
 		</section>
 
-		<section class="description">
-			<p>{data.work.description}</p>
+		<section class="project-details-text">
+			{#if data.work.heroTitle}
+				<h2 class="project-title-large">
+					{data.work.heroTitle}
+					{#if data.work.heroTitleLight}
+						<span class="title-light">{data.work.heroTitleLight}</span>
+					{/if}
+				</h2>
+			{/if}
+			{#if data.work.heroSubtitle}
+				<h3 class="project-subtitle">{data.work.heroSubtitle}</h3>
+			{/if}
+			{#if data.work.storyTextArray}
+				{#each data.work.storyTextArray as paragraph}
+					<p>{paragraph}</p>
+				{/each}
+			{/if}
+			{#if data.work.projectIncludesArray}
+				<h4>This project includes :</h4>
+				<ul>
+					{#each data.work.projectIncludesArray as item}
+						<li>{item}</li>
+					{/each}
+				</ul>
+			{/if}
 		</section>
+	</div>
 
-		<section class="gallery">
-			{#each data.work.images as image, index}
-				<div class="gallery-item">
-					<img src={image} alt="{data.work.title} - Image {index + 1}" />
+	<section class="gallery">
+		{#if data.work.images.length > 1}
+			<div class="gallery-item">
+				<img src={data.work.images[1]} alt="{data.work.title} - Image 2" />
+			</div>
+		{/if}
+
+		{#if data.work.goalTitle}
+			<div class="container goal-section">
+				<h3 class="goal-title">{data.work.goalTitle}</h3>
+				<p>{data.work.goalText}</p>
+			</div>
+		{/if}
+
+		{#each data.work.images.slice(2) as image, index}
+			<div class="gallery-item">
+				<img src={image} alt="{data.work.title} - Image {index + 3}" />
+			</div>
+		{/each}
+
+		{#if data.work.subProjects}
+			<section class="sub-projects-section">
+				<div class="showcase-header">
+					<h2>Quick Showcase</h2>
+					<p>A compilation of past designing various industries of Branding and Mascot logos that I have Showcased to my online portfolios during the year of 2022 to 2026.</p>
+					<hr class="divider" />
 				</div>
-			{/each}
-		</section>
+				{#each data.work.subProjects as sub}
+					<div class="sub-project">
+						<h3 class="sub-title">{sub.title}</h3>
+						<p class="sub-subtitle">{sub.subtitle}</p>
+						<div class="sub-images-grid">
+							{#each sub.images as image}
+								<img src={image} alt={sub.title} />
+							{/each}
+						</div>
+						<hr class="divider" />
+					</div>
+				{/each}
+			</section>
+		{/if}
+	</section>
 
-		<section class="content-section">
-			<p>{data.work.content}</p>
-		</section>
-
+	<div class="container">
 		<section class="navigation">
 			<a href="/" class="cta-button">
-				<svg
-					width="20"
-					height="20"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-				>
-					<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-					<path d="M9 22V12h6v10" />
-				</svg>
 				View All Projects
 			</a>
 		</section>
@@ -122,6 +165,9 @@
 	}
 
 	.back-link {
+		position: absolute;
+		top: 60px;
+		left: 60px;
 		display: inline-flex;
 		align-items: center;
 		gap: 8px;
@@ -131,7 +177,6 @@
 		color: rgba(255, 255, 255, 0.8);
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
-		margin-bottom: 24px;
 		transition: color var(--transition-fast);
 	}
 
@@ -139,23 +184,137 @@
 		color: white;
 	}
 
-	.category {
-		font-family: var(--font-body);
-		font-size: 0.875rem;
-		font-weight: 500;
-		color: rgba(255, 255, 255, 0.7);
+	.info-label {
+		font-family: var(--font-display);
+		font-size: 1.5rem;
+		font-weight: 600;
+		color: var(--color-text-secondary);
 		text-transform: uppercase;
-		letter-spacing: 0.1em;
-		display: block;
-		margin-bottom: 16px;
+		letter-spacing: 0.05em;
 	}
 
-	.title {
+	.info-value {
+		font-family: var(--font-body);
+		font-size: 1rem;
+		font-weight: 500;
+		color: var(--color-text);
+	}
+
+	.project-details-text {
+		max-width: 800px;
+		margin: 0 auto 60px;
+		text-align: left;
 		font-family: var(--font-display);
-		font-size: clamp(2.5rem, 6vw, 4rem);
-		font-weight: 700;
+	}
+
+	.project-details-text p {
+		margin-bottom: 20px;
+		line-height: 1.6;
+		font-size: 1.125rem;
+		font-family: var(--font-display);
+	}
+
+	.goal-title {
+		font-family: var(--font-display);
+		font-size: 2.5rem;
+		color: #7c3aed; /* Purple */
+		margin-bottom: 20px;
+		text-transform: uppercase;
+	}
+
+	.project-title-large {
+		font-family: var(--font-display);
+		font-size: clamp(3rem, 6vw, 4.5rem);
+		font-weight: 600;
+		color: var(--color-text);
+		margin-bottom: 8px;
+	}
+
+	.title-light {
+		font-weight: 300;
+	}
+
+	.cta-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+		font-family: var(--font-body);
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--color-text);
+		padding: 16px 32px;
+		border: 2px solid var(--color-text);
+		border-radius: 8px;
+		transition:
+			background var(--transition-fast),
+			color var(--transition-fast);
+	}
+
+	.goal-section {
+		padding: 80px 24px;
+		max-width: 800px;
+		margin: 0 auto;
+		text-align: left;
+	}
+
+	.goal-title {
+		font-family: var(--font-display);
+		font-size: 2.5rem;
+		color: var(--color-text);
+		font-weight: 500;
+		margin-bottom: 20px;
+		text-transform: uppercase;
+	}
+
+	.goal-section p {
+		font-family: var(--font-body);
+		font-size: 1.125rem;
+		line-height: 1.6;
+		color: var(--color-text-secondary);
+	}
+
+	.project-subtitle {
+		font-family: var(--font-display);
+		font-size: 1.5rem;
+		color: var(--color-text-secondary);
+		margin-bottom: 40px;
+	}
+
+	.project-details-text p {
+		margin-bottom: 20px;
+		line-height: 1.6;
+		font-size: 1.125rem;
+		font-family: var(--font-display);
+	}
+
+	.project-details-text h4 {
+		margin-top: 30px;
+		margin-bottom: 10px;
+	}
+
+	.project-details-text ul {
+		text-align: left;
+		display: inline-block;
+	}
+
+	.cta-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+		font-family: var(--font-body);
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--color-text);
+		padding: 16px 32px;
+		border: 2px solid var(--color-text);
+		border-radius: 8px;
+		transition:
+			background var(--transition-fast),
+			color var(--transition-fast);
+	}
+
+	.back-link:hover {
 		color: white;
-		letter-spacing: -0.02em;
 	}
 
 	.container {
@@ -212,13 +371,11 @@
 	.gallery {
 		display: flex;
 		flex-direction: column;
-		gap: 24px;
-		margin-bottom: 60px;
+		width: 100%;
 	}
 
 	.gallery-item {
-		border-radius: 16px;
-		overflow: hidden;
+		width: 100%;
 	}
 
 	.gallery-item img {
@@ -228,6 +385,7 @@
 	}
 
 	.content-section {
+		margin-top: 80px;
 		margin-bottom: 80px;
 	}
 
@@ -284,4 +442,101 @@
 			font-size: 1.125rem;
 		}
 	}
+	.sub-projects-section {
+		padding: 20px 24px 60px 24px;
+		margin: -120px auto 0;
+		max-width: none;
+	}
+
+	.sub-project {
+		margin-bottom: 60px;
+		text-align: center;
+	}
+
+	.showcase-header {
+		text-align: center;
+		margin-bottom: 60px;
+	}
+
+	.showcase-header h2 {
+		font-family: var(--font-display);
+		font-size: 3rem;
+		font-weight: 600;
+		margin-bottom: 8px;
+		color: var(--color-text);
+	}
+
+	.showcase-header p {
+		font-family: var(--font-display);
+		font-size: 20px;
+		color: var(--color-text-secondary);
+		max-width: 600px;
+		margin: 0 auto 40px;
+	}
+
+	.showcase-header .divider {
+		margin-top: 40px;
+		border: 0;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.sub-title {
+		font-family: var(--font-display);
+		font-size: 2rem;
+		margin-bottom: 8px;
+		color: var(--color-text);
+		text-align: center;
+	}
+
+	.sub-subtitle {
+		font-family: var(--font-body);
+		font-size: 1rem;
+		margin-bottom: 20px;
+		color: var(--color-text-secondary);
+		text-align: center;
+	}
+
+	.sub-images-grid {
+		display: flex;
+		flex-direction: column;
+		overflow-y: auto;
+		gap: 20px;
+		padding: 20px 0;
+		align-items: center;
+	}
+
+	.sub-images-grid img {
+		width: auto;
+		max-width: 90vw;
+		height: auto;
+		display: block;
+		border-radius: 8px;
+		flex-shrink: 0;
+	}
+
+	.sub-project:nth-last-child(-n+3) .sub-images-grid img {
+		max-width: 50vw;
+	}
+
+	.sub-title {
+		font-family: var(--font-display);
+		font-size: 2rem;
+		margin-bottom: 8px;
+		color: var(--color-text);
+	}
+
+	.sub-subtitle {
+		font-family: var(--font-body);
+		font-size: 1rem;
+		margin-bottom: 20px;
+		color: var(--color-text-secondary);
+	}
+
+	.divider {
+		margin-top: 40px;
+		border: 0;
+		border-top: 1px solid var(--color-border);
+	}
+
+	
 </style>

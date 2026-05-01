@@ -41,14 +41,23 @@
 				{#each testimonials as testimonial, index}
 					<div class="testimonial-card" class:active={index === currentIndex}>
 						<div class="testimonial-content">
-							<p class="quote">"{testimonial.quote}"</p>
-							<div class="testimonial-author">
-								<img src={testimonial.avatar} alt={testimonial.name} class="author-avatar" />
-								<div class="author-info">
-									<span class="author-name">{testimonial.name}</span>
-									<span class="author-role">{testimonial.role}, {testimonial.company}</span>
-								</div>
+							<div class="testimonial-brand">
+								<img
+									src={testimonial.logo}
+									alt={testimonial.company}
+									class="brand-logo"
+								/>
+							<h3 class="project-title">{testimonial.projectTitle}</h3>
+							<span class="project-subtitle">{testimonial.projectSubtitle}</span>
 							</div>
+
+							<p class="quote">{testimonial.quote}</p>
+
+						<div class="testimonial-author">
+							<span class="author-name">{testimonial.name}</span>
+							<span class="author-divider">|</span>
+							<span class="author-role">{testimonial.role}{testimonial.company ? ', ' + testimonial.company : ''}</span>
+						</div>
 						</div>
 					</div>
 				{/each}
@@ -116,7 +125,7 @@
 		align-items: center;
 		justify-content: center;
 		gap: 40px;
-		max-width: 900px;
+		max-width: 1100px;
 		margin: 0 auto;
 	}
 
@@ -164,52 +173,75 @@
 	}
 
 	.testimonial-content {
-		padding: 48px;
-		background: var(--color-bg-secondary);
-		border-radius: 16px;
-		height: 100%;
 		display: flex;
 		flex-direction: column;
-		justify-content: space-between;
+		gap: 24px;
+	}
+
+	.testimonial-brand {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	.brand-logo {
+		width: 60px;
+		height: 60px;
+		object-fit: contain;
+	}
+
+	.project-title {
+		font-family: var(--font-display);
+		font-size: 1.5rem;
+		font-weight: 500;
+		color: var(--color-text);
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+	}
+
+	.project-subtitle {
+		font-family: var(--font-body);
+		font-size: 0.625rem;
+		font-weight: 600;
+		color: var(--color-text-secondary);
+		text-transform: uppercase;
+		letter-spacing: 0.15em;
 	}
 
 	.quote {
 		font-family: var(--font-body);
-		font-size: clamp(1rem, 2vw, 1.25rem);
-		line-height: 1.8;
-		color: var(--color-text);
-		margin-bottom: 32px;
+		font-size: clamp(0.95rem, 2vw, 1.1rem);
+		line-height: 1.7;
+		color: var(--color-text-secondary);
+		max-width: 800px;
 	}
 
 	.testimonial-author {
 		display: flex;
 		align-items: center;
-		gap: 16px;
-	}
-
-	.author-avatar {
-		width: 56px;
-		height: 56px;
-		border-radius: 50%;
-		object-fit: cover;
-	}
-
-	.author-info {
-		display: flex;
-		flex-direction: column;
-		gap: 4px;
+		gap: 12px;
+		margin-top: 8px;
 	}
 
 	.author-name {
 		font-family: var(--font-display);
-		font-size: 1rem;
+		font-size: 1.25rem;
 		font-weight: 600;
 		color: var(--color-text);
 	}
 
+	.author-divider {
+		font-family: var(--font-body);
+		font-size: 1.25rem;
+		color: var(--color-border);
+		font-weight: 300;
+	}
+
 	.author-role {
 		font-family: var(--font-body);
-		font-size: 0.875rem;
+		font-size: 1.1rem;
+		font-weight: 300;
 		color: var(--color-text-secondary);
 	}
 
@@ -221,8 +253,8 @@
 	}
 
 	.dot {
-		width: 12px;
-		height: 12px;
+		width: 8px;
+		height: 6px;
 		background: var(--color-border);
 		border-radius: 3px;
 		cursor: pointer;
@@ -231,7 +263,8 @@
 
 	.dot.active {
 		background: var(--color-text);
-		width: 32px;
+		width: 40px;
+		height: 6px;
 	}
 
 	.dot:hover:not(.active) {
@@ -252,12 +285,36 @@
 			display: none;
 		}
 
-		.testimonial-content {
-			padding: 32px 24px;
+		.quote {
+			font-size: 1rem;
+		}
+
+		.testimonial-author {
+			flex-wrap: wrap;
+			gap: 8px;
+		}
+
+		.author-name,
+		.author-divider,
+		.author-role {
+			font-size: 1rem;
 		}
 
 		.testimonial-track {
 			min-height: auto;
+		}
+
+		.testimonial-card {
+			position: relative;
+			inset: auto;
+			display: none;
+		}
+
+		.testimonial-card.active {
+			display: block;
+			opacity: 1;
+			transform: none;
+			pointer-events: auto;
 		}
 	}
 </style>

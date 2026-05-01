@@ -8,7 +8,7 @@
 			<span class="section-label">Resources</span>
 			<h2 class="section-title">Design Resources</h2>
 			<p class="section-description">
-				Free fonts, assets, and tools to help elevate your design projects.
+				Typographic assets to help elevate your design projects
 			</p>
 		</div>
 
@@ -29,57 +29,30 @@
 				</div>
 				<div class="resource-list">
 					{#each resources.fonts as font}
-						<a href={font.url} class="resource-item">
-							<span class="resource-name">{font.name}</span>
-							<span class="resource-description">{font.description}</span>
-							<svg
-								class="arrow"
-								width="16"
-								height="16"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-							>
-								<path d="M5 12h14M12 5l7 7-7 7" />
-							</svg>
-						</a>
-					{/each}
-				</div>
-			</div>
-
-			<div class="resource-category">
-				<div class="category-header">
-					<svg
-						width="24"
-						height="24"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-					>
-						<rect x="3" y="3" width="18" height="18" rx="2" />
-						<circle cx="8.5" cy="8.5" r="1.5" />
-						<path d="M21 15l-5-5L5 21" />
-					</svg>
-					<h3>Design Assets</h3>
-				</div>
-				<div class="resource-list">
-					{#each resources.assets as asset}
-						<a href={asset.url} class="resource-item">
-							<span class="resource-name">{asset.name}</span>
-							<span class="resource-description">{asset.description}</span>
-							<svg
-								class="arrow"
-								width="16"
-								height="16"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-							>
-								<path d="M5 12h14M12 5l7 7-7 7" />
-							</svg>
+						<a
+							href={font.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="resource-item"
+						>
+							<div class="resource-preview">
+								<img src={font.image} alt={`${font.name} preview`} />
+							</div>
+							<div class="resource-detail">
+								<span class="resource-name">{font.name}</span>
+								<span class="resource-description">{font.description}</span>
+								<svg
+									class="arrow"
+									width="16"
+									height="16"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+								>
+									<path d="M5 12h14M12 5l7 7-7 7" />
+								</svg>
+							</div>
 						</a>
 					{/each}
 				</div>
@@ -128,17 +101,14 @@
 	}
 
 	.resources-grid {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 60px;
-		max-width: 1200px;
+		max-width: 1100px;
 		margin: 0 auto;
 	}
 
 	.resource-category {
-		background: var(--color-bg);
-		border-radius: 16px;
-		padding: 40px;
+		padding: 0;
+		background: transparent;
+		border-radius: 0;
 	}
 
 	.category-header {
@@ -164,38 +134,59 @@
 	.resource-list {
 		display: flex;
 		flex-direction: column;
-		gap: 12px;
+		gap: 24px;
 	}
 
 	.resource-item {
 		display: flex;
-		align-items: center;
-		gap: 16px;
-		padding: 16px;
-		border-radius: 8px;
-		transition: background var(--transition-fast);
+		align-items: stretch;
+		gap: 24px;
+		text-decoration: none;
+		min-height: 140px;
 	}
 
-	.resource-item:hover {
-		background: var(--color-bg-secondary);
+	.resource-preview {
+		width: 240px;
+		flex-shrink: 0;
+		display: flex;
+	}
+
+	.resource-preview img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.resource-detail {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 10px;
+		padding: 28px 60px 28px 32px;
+		border: 1px solid var(--color-border);
+		position: relative;
 	}
 
 	.resource-name {
 		font-family: var(--font-display);
-		font-size: 1rem;
+		font-size: clamp(1.75rem, 3.5vw, 2.5rem);
 		font-weight: 600;
 		color: var(--color-text);
-		min-width: 160px;
+		line-height: 1.1;
 	}
 
 	.resource-description {
 		font-family: var(--font-body);
-		font-size: 0.875rem;
+		font-size: 0.9375rem;
 		color: var(--color-text-secondary);
-		flex: 1;
 	}
 
 	.arrow {
+		position: absolute;
+		right: 28px;
+		top: 50%;
+		margin-top: -8px;
 		color: var(--color-text-secondary);
 		opacity: 0;
 		transform: translateX(-8px);
@@ -209,34 +200,28 @@
 		transform: translateX(0);
 	}
 
-	@media (max-width: 1024px) {
-		.resources-grid {
-			gap: 40px;
-		}
-	}
-
 	@media (max-width: 768px) {
 		.resources {
 			padding: 80px 0;
 		}
 
-		.resources-grid {
-			grid-template-columns: 1fr;
-			gap: 24px;
-		}
-
-		.resource-category {
-			padding: 24px;
-		}
-
 		.resource-item {
 			flex-direction: column;
-			align-items: flex-start;
-			gap: 8px;
+			gap: 16px;
+			min-height: auto;
+		}
+
+		.resource-preview {
+			width: 100%;
+			height: 200px;
+		}
+
+		.resource-detail {
+			padding: 20px;
 		}
 
 		.resource-name {
-			min-width: auto;
+			font-size: 1.5rem;
 		}
 
 		.arrow {

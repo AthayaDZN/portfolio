@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Bebas+Neue&family=Tomorrow:wght@300;400;500&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap');
 :root {
 	--color-bg: #ffffff;
 	--color-bg-secondary: #f8f9fa;
@@ -9,8 +8,10 @@
 	--color-accent-hover: #1d4ed8;
 	--color-border: #e5e7eb;
 
-	--font-display: 'Space Grotesk', sans-serif;
+	--font-display: 'Barlow Condensed', sans-serif;
 	--font-body: 'Inter', sans-serif;
+	--font-hero-title: 'Bebas Neue', sans-serif;
+	--font-hero-subtitle: 'Tomorrow', sans-serif;
 
 	--header-height: 80px;
 	--transition-fast: 150ms ease;
